@@ -45,6 +45,9 @@ extends:
       name: VSEng-MicroBuildVSStable
       image: server2025-microbuildVSStable
     sdl:
+      eslint:
+        enabled: true
+        nodeVersion: "24.x"
       binskim:
         scanOutputDirectoryOnly: true
     customBuildTags:
