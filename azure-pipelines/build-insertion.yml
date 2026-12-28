@@ -25,6 +25,9 @@ extends:
   parameters:
     sdl:
       sourceAnalysisPool: VSEng-MicroBuildVSStable
+      eslint:
+        enabled: true
+        nodeVersion: "24.x"
     settings:
       networkIsolationPolicy: Permissive,CFSClean
     stages:
