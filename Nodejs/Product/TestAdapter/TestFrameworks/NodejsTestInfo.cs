@@ -22,17 +22,9 @@ namespace Microsoft.NodejsTools.TestAdapter.TestFrameworks
             this.ConfigDirPath = configDirPath;
         }
 
-        public string FullyQualifiedName
-        {
-            get
-            {
-                // If no suite is defined, it's on the "global" space.
-                var suite = string.IsNullOrWhiteSpace(this.Suite) ? "global" : this.Suite;
+        internal string SuiteName => string.IsNullOrWhiteSpace(this.Suite) ? "global" : this.Suite;
 
-                // Only three levels are allowed on vstest.
-                return $"{this.TestFile}::{suite}::{this.TestName}";
-            }
-        }
+        public string FullyQualifiedName => $"{this.TestFile}::{this.SuiteName}::{this.TestName}";
 
         /// <summary>
         /// Project root relative path to the test file.

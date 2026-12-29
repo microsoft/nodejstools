@@ -75,6 +75,10 @@ namespace Microsoft.NodejsTools.TestAdapter
                     DisplayName = discoveredTest.TestName
                 };
 
+                // Give Test Explorer the project default, file, suite and test group explicitly.
+                // Dots in file and test names are not hierarchy separators.
+                testCase.SetPropertyValue(JavaScriptTestCaseProperties.Hierarchy,
+                    new[] { string.Empty, discoveredTest.TestFile, discoveredTest.SuiteName, discoveredTest.TestName });
                 testCase.SetPropertyValue(JavaScriptTestCaseProperties.TestFramework, testFx.Name);
                 testCase.SetPropertyValue(JavaScriptTestCaseProperties.WorkingDir, this.workingDir);
                 testCase.SetPropertyValue(JavaScriptTestCaseProperties.ProjectRootDir, this.workingDir);
