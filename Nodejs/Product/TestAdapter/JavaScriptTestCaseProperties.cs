@@ -6,6 +6,7 @@ namespace Microsoft.NodejsTools.TestAdapter
 {
     public static class JavaScriptTestCaseProperties
     {
+        internal static readonly TestProperty Hierarchy = TestProperty.Register(id: "TestCase.Hierarchy", label: nameof(Hierarchy), valueType: typeof(string[]), attributes: TestPropertyAttributes.Hidden, owner: typeof(TestCase));
         public static readonly TestProperty TestFramework = TestProperty.Register(id: $"NodeTools.{nameof(TestFramework)}", label: nameof(TestFramework), valueType: typeof(string), owner: typeof(TestCase));
         public static readonly TestProperty WorkingDir = TestProperty.Register(id: $"NodeTools.{nameof(WorkingDir)}", label: nameof(WorkingDir), valueType: typeof(string), owner: typeof(TestCase));
         public static readonly TestProperty NodeExePath = TestProperty.Register(id: $"NodeTools.{nameof(NodeExePath)}", label: nameof(NodeExePath), valueType: typeof(string), owner: typeof(TestCase));
